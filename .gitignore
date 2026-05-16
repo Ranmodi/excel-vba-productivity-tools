@@ -1,0 +1,20 @@
+# Excel binary/workbook files
+*.xls
+*.xlsx
+*.xlsm
+*.xlsb
+~$*.xls*
+
+# VBA binary form files are not included in the public repo
+*.frx
+
+# Local exports and logs
+_exports/
+logs/
+*.log
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

@@ -1,0 +1,30 @@
+' Public-safe sanitized VBA module. Original business identifiers, e-mails and local paths were replaced with placeholders.
+VERSION 1.0 CLASS
+BEGIN
+  MultiUse = -1  'True
+END
+Attribute VB_Name = "EstaPastaDeTrabalho"
+Attribute VB_GlobalNameSpace = False
+Attribute VB_Creatable = False
+Attribute VB_PredeclaredId = True
+Attribute VB_Exposed = True
+Private Sub Workbook_Open()
+    SetupDailyReset
+    Monitor_Start
+    ScheduleEmail11
+    StartPivotAutoRefresh 5
+    StartDailySaldoUpdate
+    StartDailyClientesMesa
+    StartDailyAtualizarBases
+End Sub
+
+Private Sub Workbook_BeforeClose(Cancel As Boolean)
+    CancelDailyReset
+    Monitor_Stop
+    CancelEmail11
+    StopPivotAutoRefresh
+    StopDailySaldoUpdate
+    StopDailyClientesMesa
+    StopDailyAtualizarBases
+End Sub
+
